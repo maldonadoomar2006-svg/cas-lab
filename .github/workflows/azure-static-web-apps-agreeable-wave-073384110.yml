@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
-      - uses: actions/checkout@v5
-        with:
-          submodules: true
-          lfs: false
+      - name: Descargar codigo
+        run: |
+          curl -sSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" "https://api.github.com/repos/${{ github.repository }}/tarball/main" | tar -xz --strip-components=1
+          ls -la
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
