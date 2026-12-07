@@ -1,0 +1,13 @@
+# Secretos y configuración local — NUNCA subir
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+local.settings.json
+# Dependencias y artefactos
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+.vscode/
